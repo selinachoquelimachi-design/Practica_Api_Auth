@@ -1,7 +1,7 @@
-- **Apellidos:** (completar)
-- **Nombres:** (completar)
+- **Apellidos:** Choque Limachi
+- **Nombres:** Selina
 - **Paralelo:** B
-- **CI:** (completar)
+- **CI:** 9212109
 - **Fecha:** 2026-11-30
 
 # Práctica 3 | Autenticación y autorización con JWT en Flask
