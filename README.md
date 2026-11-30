@@ -9,7 +9,7 @@
 API REST de estudiantes (Práctica 2) protegida con JWT y roles (`admin`, `editor`).
 
 ## Pasos de ejecución
-1. Importar `academico1.sql` en phpMyAdmin (crea `academico1` con `carreras`, `estudiantes` y `usuarios`, ya con usuarios de prueba).
+1. Importar `academico1.sql` en phpMyAdmin (crea `academico1` con `carreras` y `estudiantes` de la Práctica 2, más `usuarios` con los usuarios de prueba).
 2. Crear el entorno e instalar dependencias:
    ```
    python -m venv venv
