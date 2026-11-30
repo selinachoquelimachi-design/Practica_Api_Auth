@@ -79,3 +79,18 @@ def editar_estudiante(est_id, nombre, apellido, correo, carrera_id):
 
 def eliminar_estudiante(est_id):
     return _query("DELETE FROM estudiantes WHERE id = %s", (est_id,), commit=True)
+
+
+# ---------- Usuarios ----------
+def obtener_usuario(username):
+    return _query(
+        "SELECT id, username, password_hash, rol FROM usuarios WHERE username = %s",
+        (username,), fetch="one",
+    )
+
+
+def crear_usuario(username, password_hash, rol):
+    return _query(
+        "INSERT INTO usuarios (username, password_hash, rol) VALUES (%s, %s, %s)",
+        (username, password_hash, rol), commit=True,
+    )

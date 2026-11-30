@@ -5,12 +5,17 @@ from datetime import timedelta
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request
+from flask_jwt_extended import JWTManager, create_access_token
+from werkzeug.security import check_password_hash
 
 import db
 
 load_dotenv()
 
 app = Flask(__name__)
+app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET")
+app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(minutes=30)
+jwt = JWTManager(app)
 
 CORREO_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 CAMPOS = ("nombre", "apellido", "correo", "carrera_id")
@@ -32,6 +37,23 @@ def validar_estudiante(data, est_id=None):
     if not db.existe_carrera(data["carrera_id"]):
         return {"error": "La carrera no existe"}, 404
     return None, None
+
+
+# ---------- Autenticación ----------
+@app.post("/api/login")
+def login():
+    data = request.get_json(silent=True) or {}
+    username = data.get("username")
+    password = data.get("password")
+    if not username or not password:
+        return jsonify({"error": "username y password son obligatorios"}), 400
+    usuario = db.obtener_usuario(username)
+    if not usuario or not check_password_hash(usuario["password_hash"], password):
+        return jsonify({"error": "Credenciales incorrectas"}), 401
+    token = create_access_token(
+        identity=usuario["username"], additional_claims={"rol": usuario["rol"]}
+    )
+    return jsonify({"access_token": token}), 200
 
 
 # ---------- CRUD de estudiantes ----------
