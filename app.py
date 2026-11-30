@@ -9,6 +9,7 @@ from flask_jwt_extended import JWTManager, create_access_token
 from werkzeug.security import check_password_hash
 
 import db
+from auth import rol_requerido
 
 load_dotenv()
 
@@ -63,6 +64,7 @@ def listar_estudiantes():
 
 
 @app.post("/api/estudiantes")
+@rol_requerido("editor", "admin")
 def crear_estudiante():
     data = request.get_json(silent=True)
     error, codigo = validar_estudiante(data)
@@ -75,6 +77,7 @@ def crear_estudiante():
 
 
 @app.put("/api/estudiantes/<int:id>")
+@rol_requerido("editor", "admin")
 def editar_estudiante(id):
     if not db.obtener_estudiante(id):
         return jsonify({"error": "Estudiante no encontrado"}), 404
@@ -89,6 +92,7 @@ def editar_estudiante(id):
 
 
 @app.delete("/api/estudiantes/<int:id>")
+@rol_requerido("admin")
 def eliminar_estudiante(id):
     if not db.obtener_estudiante(id):
         return jsonify({"error": "Estudiante no encontrado"}), 404
